@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+import sentry_sdk
 
 from config import Config
 from app.extensions import db
@@ -127,6 +128,7 @@ def create_app():
             A JSON response containing the error details
         """
 
+        sentry_sdk.capture_exception(getattr(error, "original_exception", None) or error)
         json_logger.error(f"Internal Server Error: {str(error)}", exc_info=True)
         return jsonify(
             {
