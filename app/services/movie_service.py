@@ -83,7 +83,7 @@ def get_popular_movies(page=1, per_page=20):
     """Get movies sorted by popularity descending."""
     query = (
         _base_movie_query()
-        .filter(Movie.status == "activ")
+        .filter(Movie.status == "active")
         .order_by(Movie.popularity.desc().nullslast())
     )
     return paginate(query, page, per_page)
