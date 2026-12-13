@@ -1,5 +1,6 @@
 from functools import wraps
 
+import sentry_sdk
 from pydantic import ValidationError
 
 from app.helper.base_response import response_error
@@ -80,6 +81,8 @@ def handle_errors(f):
             )
 
         except AppError as e:
+            if e.status_code >= 500:
+                sentry_sdk.capture_exception(e)
             json_logger.warning(f"{e.message}: {e.error}")
             return response_error(
                 message=e.message,
@@ -87,6 +90,7 @@ def handle_errors(f):
                 status_code=e.status_code,
             )
         except Exception as e:
+            sentry_sdk.capture_exception(e)
             json_logger.error(f"Unexpected error: {str(e)}", exc_info=True)
             return response_error(
                 message="Internal server error",
