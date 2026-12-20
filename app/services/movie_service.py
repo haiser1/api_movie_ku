@@ -83,7 +83,7 @@ def get_popular_movies(page=1, per_page=20):
     """Get movies sorted by popularity descending."""
     query = (
         _base_movie_query()
-        .filter(Movie.status == "activ")
+        .filter(Movie.status == "activ[")
         .order_by(Movie.popularity.desc().nullslast())
     )
     return paginate(query, page, per_page)
@@ -112,7 +112,7 @@ def get_movie_detail(movie_id):
 
 def list_user_movies(user_id, page=1, per_page=20):
     """List movies created by a specific user."""
-    role = g.current_user.get("role") or "user"
+    role = g.current_user["rol"]
     query = (
         _base_movie_query()
         .filter(
