@@ -112,7 +112,7 @@ def get_movie_detail(movie_id):
 
 def list_user_movies(user_id, page=1, per_page=20):
     """List movies created by a specific user."""
-    role = g.current_user["rol"]
+    role = g.current_user.get("role") or "user"
     query = (
         _base_movie_query()
         .filter(
